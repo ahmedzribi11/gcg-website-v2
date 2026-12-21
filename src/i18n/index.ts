@@ -4,7 +4,20 @@ export const LANGS: Lang[] = ['fr', 'en']
 /* ─── Routes ──────────────────────────────────────────────────────────── */
 
 export type RouteKey =
-  'home' | 'services' | 'projects' | 'about' | 'invest' | 'contact' | 'thanks' | 'formError' | 'share' | 'poster' | 'references' | 'legal' | 'privacy'
+  | 'home'
+  | 'services'
+  | 'projects'
+  | 'about'
+  | 'invest'
+  | 'contact'
+  | 'estimate'
+  | 'thanks'
+  | 'formError'
+  | 'share'
+  | 'poster'
+  | 'references'
+  | 'legal'
+  | 'privacy'
 
 const ROUTES: Record<RouteKey, Record<Lang, string>> = {
   home: { fr: '/', en: '/en' },
@@ -13,6 +26,7 @@ const ROUTES: Record<RouteKey, Record<Lang, string>> = {
   about: { fr: '/a-propos', en: '/en/about' },
   invest: { fr: '/investir', en: '/en/invest' },
   contact: { fr: '/contact', en: '/en/contact' },
+  estimate: { fr: '/devis-estimatif', en: '/en/estimate' },
   thanks: { fr: '/contact/merci', en: '/en/contact/thanks' },
   formError: { fr: '/contact/erreur', en: '/en/contact/error' },
   share: { fr: '/partager', en: '/en/share' },
@@ -209,6 +223,12 @@ const UI = {
     'project.next': 'Projet suivant',
     'project.close': 'Fermer',
 
+    /** Descriptions pour les moteurs de recherche (≤ 160 caractères), extraites des textes de page. */
+    'meta.home':
+      'General Constructor Group (GCG) conçoit et construit villas, résidences, immeubles, hôtels, usines et infrastructures en Côte d’Ivoire depuis 2016.',
+    'meta.about':
+      'General Constructor Group est une entreprise spécialisée dans la construction et l’ingénierie, des études de faisabilité jusqu’à la réalisation des ouvrages.',
+    'meta.invest': 'Promoteurs, investisseurs, groupes hôteliers, particuliers de la diaspora : vous apportez le projet, GCG le conçoit et le construit.',
     'about.label': 'À propos',
     'about.title': 'Construire, depuis 2016.',
     'about.lead':
@@ -319,7 +339,7 @@ const UI = {
     'refs.col.missions': 'Missions GCG',
     'refs.col.status': 'Statut',
 
-    'footer.rights': 'Tous droits réservés.',
+    'footer.rights': 'Tous droits réservés',
     'footer.since': 'Construction & ingénierie — depuis 2016',
     'footer.country': 'Côte d’Ivoire',
     'footer.links': 'Liens utiles',
@@ -485,6 +505,12 @@ const UI = {
     'project.next': 'Next project',
     'project.close': 'Close',
 
+    'meta.home':
+      'General Constructor Group (GCG) designs and builds villas, residences, buildings, hotels, factories and infrastructure in Côte d’Ivoire since 2016.',
+    'meta.about':
+      'General Constructor Group is a construction and engineering company, from feasibility, architectural and engineering studies through to construction.',
+    'meta.invest':
+      'Developers, investors, hotel groups, members of the diaspora: you bring the project, GCG designs and builds it, from the first study to the keys.',
     'about.label': 'About',
     'about.title': 'Building since 2016.',
     'about.lead':
@@ -594,7 +620,7 @@ const UI = {
     'refs.col.missions': 'GCG scope',
     'refs.col.status': 'Status',
 
-    'footer.rights': 'All rights reserved.',
+    'footer.rights': 'All rights reserved',
     'footer.since': 'Construction & engineering — since 2016',
     'footer.country': 'Côte d’Ivoire',
     'footer.links': 'Useful links',

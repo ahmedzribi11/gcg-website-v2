@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import { qrPath, route, useT, type Lang } from '../i18n'
-import { getProjects } from '../lib/projects'
+import { getProjects, illustration } from '../lib/projects'
 
 interface Props {
   lang: Lang
@@ -20,7 +20,9 @@ const data = Object.fromEntries(
     }),
   ),
 )
-const general = await getImage({ src: projects.find((p) => p.slug === 'villa-palmeras')!.images[0].src, width: 1400, format: 'jpg', quality: 82 })
+// Photo de l’affiche générale ; sans aucun projet publié, l’image de partage de la marque
+const cover = illustration(projects, 'villa-palmeras')
+const general = cover ? await getImage({ src: cover.images[0].src, width: 1400, format: 'jpg', quality: 82 }) : { src: '/og-image.jpg' }
 ---
 
 <Base lang={lang} alt={route('poster', fr ? 'en' : 'fr')} title={t('share.poster')} noindex bare>
@@ -40,7 +42,7 @@ const general = await getImage({ src: projects.find((p) => p.slug === 'villa-pal
   <div class="poster-stage flex justify-center px-4 py-10">
     <article class="poster flex flex-col bg-brand text-bone">
       <header class="flex items-start justify-between px-[12mm] pt-[12mm]">
-        <img src="/brand/gcg-logo-gold.png" alt="GCG — General Constructor Group CI" width="720" height="218" class="h-[16mm] w-auto" />
+        <img src="/brand/gcg-logo-gold.svg" alt="GCG — General Constructor Group CI" width="286" height="125" class="h-[16mm] w-auto" />
         <p class="text-right font-mono text-[2.6mm] uppercase leading-relaxed tracking-[0.25em] text-gold">{fr ? 'Construction & ingénierie' : 'Construction & engineering'}<br />{fr ? 'Depuis 2016' : 'Since 2016'}</p>
       </header>
 

@@ -14,11 +14,18 @@ export function organizationLd(lang: Lang, site: URL | undefined, extra: Record<
     alternateName: [legal.shortName, 'General Constructor Group'],
     foundingDate: '2016',
     areaServed: { '@type': 'Country', name: 'Côte d’Ivoire' },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', ...(contact.address ? { streetAddress: contact.address, addressLocality: 'Abidjan' } : {}) },
+    // La ville figure déjà dans addressLocality : retirée de la rue (« …, Abidjan »)
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CI',
+      ...(contact.address ? { streetAddress: contact.address.replace(/,\s*Abidjan\s*$/i, ''), addressLocality: 'Abidjan' } : {}),
+    },
   }
   if (legal.legalName) o.legalName = legal.legalName
   if (site) {
+    o['@id'] = new URL('/#organisation', site).href
     o.url = new URL(lang === 'fr' ? '/' : '/en', site).href
+    o.image = new URL('/og-image.jpg', site).href
     o.logo = new URL('/brand/gcg-logo-green.png', site).href
   }
   if (contact.phoneE164) o.telephone = contact.phoneE164

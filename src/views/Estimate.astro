@@ -130,7 +130,7 @@ const options = (['piscine', 'cloture', 'etudes'] as const).filter((k) => opts[k
           </label>
           <label class="block md:col-span-2">
             <span class="meta text-mist">{T.type} *</span>
-            <select name="type" required class={`${field} cursor-pointer`}>
+            <select name="type" class={`${field} cursor-pointer`}>
               {PROJECT_TYPES.map((p) => <option value={p} class="bg-ink">{typeLabel[p][lang]}</option>)}
             </select>
           </label>

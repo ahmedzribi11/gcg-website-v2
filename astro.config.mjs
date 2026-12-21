@@ -32,7 +32,7 @@ export default defineConfig({
           sitemap({
             filter: (page) =>
               !/\/(admin|partager\/affiche|en\/share\/poster|contact\/merci|contact\/erreur|en\/contact\/thanks|en\/contact\/error|qr)(\/|$)/.test(page),
-            i18n: { defaultLocale: 'fr', locales: { fr: 'fr-CI', en: 'en' } },
+            i18n: { defaultLocale: 'fr', locales: { fr: 'fr', en: 'en' } },
           }),
         ]
       : []),

@@ -10,6 +10,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Adresse technique de production : jamais indexée (le site public est https://gcg-ci.com)
+https://gcg-website-v2.pages.dev/*
+  X-Robots-Tag: noindex
+
 /admin*
   X-Robots-Tag: noindex
 /api/*

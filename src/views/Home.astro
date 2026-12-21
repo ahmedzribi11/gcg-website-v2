@@ -11,18 +11,19 @@ import Presence from '../components/home/Presence.astro'
 import Audiences from '../components/home/Audiences.astro'
 import Method from '../components/Method.astro'
 import FinalCta from '../components/FinalCta.astro'
-import { route, type Lang } from '../i18n'
+import { route, useT, type Lang } from '../i18n'
 import { getFeatured, getProjects } from '../lib/projects'
 
 interface Props {
   lang: Lang
 }
 const { lang } = Astro.props
+const t = useT(lang)
 const projects = await getProjects(lang)
 const featured = await getFeatured(lang)
 ---
 
-<Base lang={lang} alt={route('home', lang === 'fr' ? 'en' : 'fr')} header="overlay" organization docTitle={lang === 'fr' ? 'GCG · Construction & ingénierie en Côte d’Ivoire' : 'GCG · Construction & engineering in Côte d’Ivoire'}>
+<Base lang={lang} alt={route('home', lang === 'fr' ? 'en' : 'fr')} description={t('meta.home')} header="overlay" organization docTitle={lang === 'fr' ? 'GCG · Construction & ingénierie en Côte d’Ivoire' : 'GCG · Construction & engineering in Côte d’Ivoire'}>
   <Hero lang={lang} />
   <Marquee lang={lang} />
   <Intro lang={lang} projects={projects} />

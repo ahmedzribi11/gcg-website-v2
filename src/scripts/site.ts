@@ -270,7 +270,8 @@ const applyThemeUi = () => {
   const light = document.documentElement.dataset.theme === 'light'
   const fr = document.documentElement.lang === 'fr'
   themeBtn?.setAttribute('aria-pressed', String(light))
-  themeBtn?.setAttribute('aria-label', light ? (fr ? 'Mode sombre' : 'Dark mode') : fr ? 'Mode clair' : 'Light mode')
+  // Nom fixe, état porté par aria-pressed : « Mode clair, activé » ou « Mode clair, désactivé » (A11Y-02)
+  themeBtn?.setAttribute('aria-label', fr ? 'Mode clair' : 'Light mode')
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f4f0e6' : '#070c09')
 }
 themeBtn?.addEventListener('click', () => {

@@ -24,7 +24,7 @@ const byYear = (y: number) => projects.filter((p) => p.year === y)
 const video = videoEmbed(media.videoUrl)
 ---
 
-<Base lang={lang} alt={route('about', fr ? 'en' : 'fr')} title={t('about.label')} description={t('about.lead')}>
+<Base lang={lang} alt={route('about', fr ? 'en' : 'fr')} title={t('about.label')} description={t('meta.about')}>
   <PageHeader label={t('about.label')} title={t('about.title')} accent={fr ? 'depuis 2016.' : 'since 2016.'} lead={t('about.lead')} />
 
   <section class="theme-paper py-24 md:py-36" aria-label={t('about.label')}>

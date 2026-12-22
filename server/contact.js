@@ -3,6 +3,7 @@
  * Utilisé par api/contact.js (Vercel) et functions/api/contact.js (Cloudflare Pages).
  *
  * - Validation côté serveur (SEC-05) ; nom + au moins un moyen de contact (CONV-05).
+ * - Envois d’un autre site ou d’un script refusés (en-têtes Origin et Sec-Fetch-Site).
  * - Champ piège + délai minimal de saisie + limite de 5 envois par adresse IP et par 10 minutes.
  * - Retours à la ligne supprimés de toute valeur utilisée dans les en-têtes (injection d’en-têtes).
  * - Aucun fichier joint accepté (SEC-06) ; rien n’est stocké : la demande est envoyée par e-mail (Resend).
@@ -35,6 +36,17 @@ const multiLine = (v, max) =>
     .replace(/\n{3,}/g, '\n\n')
     .trim()
     .slice(0, max)
+
+/**
+ * Envoi depuis une page du site : Origin et Sec-Fetch-Site, s’ils sont présents, désignent la même origine.
+ * Tout navigateur actuel envoie au moins l’un des deux avec un POST : sans aucun, l’envoi vient d’un script.
+ */
+function sameOrigin(request) {
+  const site = request.headers.get('sec-fetch-site')
+  const origin = request.headers.get('origin')
+  if (site && site !== 'same-origin') return false
+  return origin ? origin === new URL(request.url).origin : site === 'same-origin'
+}
 
 function rateLimited(ip) {
   const now = Date.now()
@@ -200,18 +212,23 @@ export async function handleContact(request, env, ip) {
     return new Response(null, { status: 303, headers: { Location: to, 'Cache-Control': 'no-store' } })
   }
 
+  if (!sameOrigin(request)) return reply(403, 'forbidden')
   if (ctype.includes('multipart/form-data')) return reply(415, 'unsupported')
+  const json = ctype.includes('application/json')
   let raw
   try {
-    raw = ctype.includes('application/json') ? await request.json() : Object.fromEntries(new URLSearchParams(await request.text()))
+    raw = json ? await request.json() : Object.fromEntries(new URLSearchParams(await request.text()))
   } catch {
     return reply(400, 'invalid')
   }
+  if (!raw || typeof raw !== 'object') return reply(400, 'invalid')
   lang = raw.lang === 'en' ? 'en' : 'fr'
 
-  // Robots : champ piège rempli ou envoi trop rapide → réponse « succès » sans envoi
+  // Robots : champ piège rempli, envoi trop rapide, ou envoi JSON sans heure d’ouverture du formulaire (la page la
+  // pose toujours ; sans JavaScript, le champ t reste vide) → réponse « succès » sans envoi
   const started = Number(raw.t)
-  if (raw.website || (started && Date.now() - started < MIN_FILL_MS)) return reply(200, 'ok')
+  const tooFast = started > 0 ? Date.now() - started < MIN_FILL_MS : json
+  if (raw.website || tooFast) return reply(200, 'ok')
   if (rateLimited(ip || 'unknown')) return reply(429, 'rate')
 
   const estimate = raw.kind === 'devis'

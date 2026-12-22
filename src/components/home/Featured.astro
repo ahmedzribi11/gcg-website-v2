@@ -23,17 +23,19 @@ const t = useT(lang)
       {
         featured.map((p, i) => (
           <article data-slide class="relative w-full shrink-0 md:h-[72vh] md:w-[78vw] lg:w-[70vw]">
-            <a href={projectPath(p.slug, lang)} class="group grid h-full gap-6 md:grid-cols-12 md:gap-10" data-cursor="view">
+            <div class="group grid h-full gap-6 md:grid-cols-12 md:gap-10" data-cursor="view">
               <div data-slide-frame class="relative aspect-[4/3] overflow-hidden bg-ink-3 md:col-span-8 md:aspect-auto md:h-full">
                 <div data-slide-media class="absolute -inset-x-[6%] inset-y-0">
                   <ProjectImage image={p.images[0]} sizes="(min-width: 768px) 55vw, 100vw" class="block h-full w-full" imgClass="h-full w-full object-cover transition-transform duration-[1.8s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" vt={`p-${p.slug}`} />
                 </div>
-                {p.status && <span class="pill absolute left-4 top-4" data-status={p.status}>{STATUS_SHORT[p.status][lang]}</span>}
+                {/* Même destination que le titre : hors du parcours clavier et des lecteurs d’écran */}
+                <a href={projectPath(p.slug, lang)} tabindex="-1" aria-hidden="true" class="absolute inset-0" />
+                {p.status && <span class="pill pointer-events-none absolute left-4 top-4" data-status={p.status}>{STATUS_SHORT[p.status][lang]}</span>}
               </div>
-              <div data-slide-info class="flex flex-col justify-between md:col-span-4 md:py-2">
+              <div data-slide-info class="relative flex flex-col justify-between md:col-span-4 md:py-2">
                 <div>
                   <p class="meta text-gold">N° {pad(p.number)} · {pad(i + 1)}/{pad(featured.length)}</p>
-                  <h3 class:list={['display mt-4 text-balance transition-colors duration-500 group-hover:text-gold', p.name.length > 22 ? 'text-[clamp(2rem,3vw,3.4rem)]' : 'text-[clamp(2.2rem,4.2vw,4.6rem)]']}>{p.name}</h3>
+                  <h3 class:list={['display mt-4 text-balance transition-colors duration-500 group-hover:text-gold', p.name.length > 22 ? 'text-[clamp(2rem,3vw,3.4rem)]' : 'text-[clamp(2.2rem,4.2vw,4.6rem)]']}><a href={projectPath(p.slug, lang)} class="stretched">{p.name}</a></h3>
                   <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-bone/65">{p.composition}</p>
                 </div>
                 <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5">
@@ -59,7 +61,7 @@ const t = useT(lang)
                   </div>
                 </dl>
               </div>
-            </a>
+            </div>
           </article>
         ))
       }

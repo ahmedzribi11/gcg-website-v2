@@ -5,7 +5,15 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/projets/:slug", "destination": "/realisations/:slug", "permanent": true }],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "gcg-website-v2-nu.vercel.app" }],
+      "destination": "https://gcg-ci.com/:path*",
+      "permanent": true
+    },
+    { "source": "/projets/:slug", "destination": "/realisations/:slug", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -18,7 +18,7 @@ const projects = await getProjects(lang)
 const count = (id: string) => projects.filter((p) => p.services.includes(id as never)).length
 ---
 
-<Base lang={lang} alt={route('services', lang === 'fr' ? 'en' : 'fr')} title={t('services.label')} description={t('services.lead')}>
+<Base lang={lang} alt={route('services', lang === 'fr' ? 'en' : 'fr')} title={t('services.label')} docTitle={lang === 'fr' ? 'Services de construction en Côte d’Ivoire · GCG' : 'Construction services in Côte d’Ivoire · GCG'} description={t('services.lead')}>
   <PageHeader label={t('services.label')} title={t('services.title')} accent={lang === 'fr' ? 'même toit.' : 'one roof.'} lead={t('services.lead')} />
 
   <section class="wrap pb-24 md:pb-40">

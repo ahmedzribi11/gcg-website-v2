@@ -5,6 +5,24 @@ contenu faites par GCG dans `/admin` sont tracées dans l’historique Git (« M
 dans les rapports de maintenance. Format : date, ce qui change pour les visiteurs et pour GCG, puis le détail
 technique.
 
+## Décembre 2026 — corrections après la mise en ligne
+
+Même apparence sur ordinateur et sur téléphone tenu droit. Ce qui change :
+
+- **Tablettes et téléphones tenus de côté** : plus aucune page ne dépasse de l’écran (84 pages sur 106 à 768 px) ;
+  numéros du pied de page et boutons de partage entiers. Rien ne dépasse non plus à 320 px.
+- **Connexion lente ou script bloqué** : titre et introduction affichés sans attendre le script ; sans lui, tout le
+  contenu apparaît après 3 secondes au lieu de rester invisible.
+- **Menu du téléphone** : reste sombre en mode clair (logo et bouton Fermer lisibles) ; à l’horizontale, tous les
+  liens et boutons tiennent à l’écran.
+- **Formulaire de contact** : « Vous êtes » et « Type de projet » vides au départ ; envois automatiques ou venant
+  d’un autre site refusés. Lien vers le devis estimatif au-dessus du pied de page.
+- **Google** : titres avec les mots recherchés, filtres sans adresses en double (`#ville=…` ; les anciens liens
+  `?ville=…` marchent toujours), textes de lien courts, photos décrites, nom du site, ancienne adresse Vercel
+  redirigée vers gcg-ci.com.
+- **Suivi** : compteur de visites Cloudflare autorisé (sans cookie), contrôle du site chaque heure par GitHub
+  (`.github/workflows/surveillance.yml`), dépendances à jour.
+
 ## 4 octobre 2026 — site séparé `gcg-website-v2` : même apparence, mise au niveau « production »
 
 Même apparence et même comportement que le site en ligne (ouverture 3D, défilement fluide, bandeau défilant,

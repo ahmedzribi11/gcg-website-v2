@@ -45,6 +45,17 @@ export function organizationLd(lang: Lang, site: URL | undefined, extra: Record<
   return { ...o, ...extra }
 }
 
+/** Nom du site affiché dans les résultats Google (accueil français et anglais). */
+export function websiteLd(site: URL | undefined) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'GCG Côte d’Ivoire',
+    alternateName: ['GCG', legal.tradeName],
+    ...(site ? { url: new URL('/', site).href, publisher: { '@id': new URL('/#organisation', site).href } } : {}),
+  }
+}
+
 export function breadcrumbLd(items: { name: string; path: string }[], site: URL | undefined) {
   return {
     '@context': 'https://schema.org',

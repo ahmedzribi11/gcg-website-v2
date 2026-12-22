@@ -261,6 +261,8 @@
     background: rgba(7, 12, 9, 0.6);
     color: var(--color-bone);
     backdrop-filter: blur(8px);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .pill::before {
     content: '';
@@ -277,6 +279,47 @@
   }
   .pill[data-status='receptionne'] {
     color: var(--color-bone);
+  }
+
+  /* Premier écran : entrée jouée en CSS dès le premier affichage, sans attendre le script.
+     « rise » : mouvement seul, le texte n’est jamais transparent. */
+  [data-intro] {
+    animation: intro-in 1.2s var(--ease-out-expo) var(--d, 0s) both;
+  }
+  [data-intro='rise'] {
+    animation-name: intro-rise;
+  }
+  [data-intro-split] .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  [data-intro-split] .w > span {
+    display: inline-block;
+    animation: intro-word 1.2s var(--ease-out-expo) calc(var(--d, 0s) + var(--i, 0) * 0.045s) both;
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    [data-intro],
+    [data-intro-split] .w > span {
+      animation: none;
+    }
+  }
+
+  /* Lien étendu : seul le titre est dans le lien (texte de lien court), toute la carte reste cliquable */
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .stretched:focus-visible {
+    outline: none;
+  }
+  .stretched:focus-visible::after {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 4px;
   }
 
   /* Révélations au défilement (activées par JS ; contenu visible sans JS) */
@@ -385,6 +428,22 @@
   }
   100% {
     transform: translate(0, 0);
+  }
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(28px);
+  }
+}
+@keyframes intro-word {
+  from {
+    transform: translateY(110%);
   }
 }
 @keyframes marquee {
@@ -629,6 +688,11 @@
   opacity: 0;
 }
 
+/* Barre mobile : glisse à l’écran au démarrage du script ; sans script, elle est simplement affichée */
+.js #mobile-bar:not([data-visible]) {
+  transform: translateY(150%);
+}
+
 /* Barre de filtres collante sous l’en-tête visible */
 body:has(#site-header:not([data-hidden])) [data-filters] {
   top: 4rem;
@@ -659,7 +723,7 @@ body:has(#site-header:not([data-hidden])) [data-filters] {
   --color-paper: #e9e2d1;
   --color-paper-2: #ded6c2;
 }
-:root[data-theme='light'] :is(.force-dark, #hero, #site-header, #mobile-bar, body > footer, .pill, .theme-brand, .bg-brand) {
+:root[data-theme='light'] :is(.force-dark, #hero, #site-header, #mobile-menu, #mobile-bar, body > footer, .pill, .theme-brand, .bg-brand) {
   color-scheme: dark;
   --color-ink: #070c09;
   --color-ink-2: #0c1410;
@@ -683,7 +747,7 @@ body:has(#site-header:not([data-hidden])) [data-filters] {
 :root[data-theme='light'] .btn-gold:hover {
   background: var(--color-brand-2);
 }
-:root[data-theme='light'] :is(.force-dark, #hero, #site-header, #mobile-bar, body > footer, .pill, .theme-brand, .bg-brand) .btn-gold {
+:root[data-theme='light'] :is(.force-dark, #hero, #site-header, #mobile-menu, #mobile-bar, body > footer, .pill, .theme-brand, .bg-brand) .btn-gold {
   background: var(--color-gold);
   color: var(--color-brand);
 }

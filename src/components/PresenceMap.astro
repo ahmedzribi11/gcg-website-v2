@@ -60,7 +60,7 @@ const fillN = tone === 'paper' ? 'rgba(5,46,20,.03)' : 'color-mix(in srgb, var(-
 const strokeN = tone === 'paper' ? 'rgba(5,46,20,.15)' : 'color-mix(in srgb, var(--color-bone) 14%, transparent)'
 const ink = tone === 'paper' ? '#052e14' : 'var(--color-bone)'
 const gold = tone === 'paper' ? '#8a7a2e' : 'var(--color-gold)'
-const href = (c: string) => `${route('projects', lang)}?ville=${c}`
+const href = (c: string) => `${route('projects', lang)}#ville=${c}`
 const pathStr = (f: Feature<Geometry>) => path(f) ?? ''
 ---
 

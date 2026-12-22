@@ -13,6 +13,7 @@ import Method from '../components/Method.astro'
 import FinalCta from '../components/FinalCta.astro'
 import { route, useT, type Lang } from '../i18n'
 import { getFeatured, getProjects } from '../lib/projects'
+import { websiteLd } from '../lib/seo'
 
 interface Props {
   lang: Lang
@@ -23,7 +24,7 @@ const projects = await getProjects(lang)
 const featured = await getFeatured(lang)
 ---
 
-<Base lang={lang} alt={route('home', lang === 'fr' ? 'en' : 'fr')} description={t('meta.home')} header="overlay" organization docTitle={lang === 'fr' ? 'GCG · Construction & ingénierie en Côte d’Ivoire' : 'GCG · Construction & engineering in Côte d’Ivoire'}>
+<Base lang={lang} alt={route('home', lang === 'fr' ? 'en' : 'fr')} description={t('meta.home')} header="overlay" organization jsonLd={[websiteLd(Astro.site)]} docTitle={lang === 'fr' ? 'GCG · Entreprise de construction à Abidjan, Côte d’Ivoire' : 'GCG · Construction company in Abidjan, Côte d’Ivoire'}>
   <Hero lang={lang} />
   <Marquee lang={lang} />
   <Intro lang={lang} projects={projects} />

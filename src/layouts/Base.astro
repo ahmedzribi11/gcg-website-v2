@@ -98,6 +98,11 @@ const ld = [...(organization ? [organizationLd(lang, site)] : []), ...jsonLd]
 
     <script is:inline>
       document.documentElement.classList.replace('no-js', 'js')
+      // Script principal absent après 3 s (réseau lent, blocage, erreur) : plus rien ne reste masqué en l’attendant.
+      // site.ts pose __gcgReady une fois chargé.
+      setTimeout(() => {
+        if (!window.__gcgReady) document.documentElement.classList.remove('js')
+      }, 3000)
     </script>
     {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />}
     {umamiId && !isPreview && <script is:inline defer src={umamiSrc} data-website-id={umamiId} data-do-not-track="true" />}

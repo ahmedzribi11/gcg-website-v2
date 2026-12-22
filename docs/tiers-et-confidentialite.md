@@ -10,6 +10,7 @@
 | unpkg (Decap CMS 3.16.3, empreinte SRI) | interface de l’espace de gestion | `/admin` uniquement | adresse IP | réseau mondial | — | `script-src https://unpkg.com/decap-cms@3.16.3/` (admin) |
 | YouTube (nocookie) ou Vimeo | vidéo de présentation | page À propos, **après clic** | adresse IP | États-Unis | GCG | `frame-src` |
 | WhatsApp (wa.me) | conversation choisie par le visiteur | lien sortant | rien avant le clic | — | GCG | — (lien) |
+| Cloudflare Web Analytics | mesure de fréquentation sans cookie | toutes les pages | pages vues, pays, appareil, temps de chargement | États-Unis | GCG | `script-src` et `connect-src` dans `astro.config.mjs` |
 | Umami (facultatif) | mesure d’audience sans cookie | toutes les pages si activé | pages vues, pays, appareil (sans IP stockée) | UE (cloud.umami.is) | GCG | ajouté automatiquement si activé |
 
 Aucune police, carte, vidéo ou bibliothèque tierce n’est chargée avant une action du visiteur.

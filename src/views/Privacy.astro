@@ -43,7 +43,7 @@ const updated = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { day: 'numeric'
           <p>Conformément à la loi n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel, vous pouvez demander l’accès à vos données, leur rectification, leur suppression ou vous opposer à leur traitement en écrivant à {reach}. Vous pouvez également adresser une réclamation à l’Autorité de régulation des télécommunications/TIC de Côte d’Ivoire (ARTCI).</p>
 
           <h2>Cookies et mesure d’audience</h2>
-          <p>Le site ne dépose aucun cookie et ne contient aucun traceur publicitaire.{umamiId ? ' La fréquentation est mesurée sans cookie et sans adresse IP enregistrée (Umami), uniquement de façon agrégée.' : ''} La vidéo de présentation, si elle est affichée, n’est chargée qu’après un clic de votre part.</p>
+          <p>Le site ne dépose aucun cookie et ne contient aucun traceur publicitaire. La fréquentation est mesurée sans cookie (Cloudflare Web Analytics), uniquement de façon agrégée.{umamiId ? ' La fréquentation est mesurée sans cookie et sans adresse IP enregistrée (Umami), uniquement de façon agrégée.' : ''} La vidéo de présentation, si elle est affichée, n’est chargée qu’après un clic de votre part.</p>
 
           <p class="meta mt-14 text-mist">Mise à jour : {updated}</p>
         </>
@@ -69,7 +69,7 @@ const updated = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { day: 'numeric'
           <p>Under Ivorian law no. 2013-450 of 19 June 2013 on the protection of personal data, you may request access to, correction or deletion of your data, or object to its processing, by writing to {reach}. You may also lodge a complaint with the Ivorian telecommunications/ICT regulator (ARTCI).</p>
 
           <h2>Cookies and analytics</h2>
-          <p>This website sets no cookies and contains no advertising trackers.{umamiId ? ' Visits are measured without cookies or stored IP addresses (Umami), in aggregate only.' : ''} The presentation video, when shown, only loads after you click it.</p>
+          <p>This website sets no cookies and contains no advertising trackers. Visits are measured without cookies (Cloudflare Web Analytics), in aggregate only.{umamiId ? ' Visits are measured without cookies or stored IP addresses (Umami), in aggregate only.' : ''} The presentation video, when shown, only loads after you click it.</p>
 
           <p class="meta mt-14 text-mist">Last updated: {updated}</p>
         </>

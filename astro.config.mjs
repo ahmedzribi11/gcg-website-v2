@@ -12,6 +12,10 @@ import typography from './integrations/typography.mjs'
  */
 const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined)
 
+/** Mesure de fréquentation sans cookie de Cloudflare, ajoutée à la page par l’hébergeur (Web Analytics). */
+const cfScript = 'https://static.cloudflareinsights.com'
+const cfApi = 'https://cloudflareinsights.com'
+
 /** Mesure d’audience sans cookie (facultative) : origines à autoriser dans la CSP. */
 const umami = process.env.PUBLIC_UMAMI_WEBSITE_ID ? new URL(process.env.PUBLIC_UMAMI_SRC || 'https://cloud.umami.is/script.js').origin : ''
 const umamiApi = process.env.PUBLIC_UMAMI_WEBSITE_ID ? 'https://api-gateway.umami.dev' : ''
@@ -32,7 +36,8 @@ export default defineConfig({
           sitemap({
             filter: (page) =>
               !/\/(admin|partager\/affiche|en\/share\/poster|contact\/merci|contact\/erreur|en\/contact\/thanks|en\/contact\/error|qr)(\/|$)/.test(page),
-            i18n: { defaultLocale: 'fr', locales: { fr: 'fr', en: 'en' } },
+            // Pas d’option i18n : elle ne relie que les adresses identiques dans les deux langues (6 pages sur 106).
+            // Les balises hreflang de chaque page donnent toutes les paires.
           }),
         ]
       : []),
@@ -53,7 +58,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data: blob:",
         "font-src 'self'",
-        `connect-src 'self'${umamiApi ? ' ' + umamiApi : ''}`,
+        `connect-src 'self' ${cfApi}${umamiApi ? ' ' + umamiApi : ''}`,
         'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
         "media-src 'self'",
         "object-src 'none'",
@@ -61,7 +66,7 @@ export default defineConfig({
         "form-action 'self'",
         'upgrade-insecure-requests',
       ],
-      scriptDirective: { resources: ["'self'", ...(umami ? [umami] : [])] },
+      scriptDirective: { resources: ["'self'", cfScript, ...(umami ? [umami] : [])] },
       styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
     },
   },

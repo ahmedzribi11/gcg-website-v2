@@ -21,11 +21,11 @@ const form = {
   lang: 'fr',
   t: String(Date.now() - 10000),
 }
-const post = (body, ip) =>
+const post = (body, ip, headers = { Origin: 'https://www.gcg-ci.com' }) =>
   handleContact(
     new Request('https://www.gcg-ci.com/api/contact', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...headers },
       body: JSON.stringify(body),
     }),
     env,
@@ -85,4 +85,21 @@ test('formulaire de contact classique inchangé : kind absent', async (t) => {
   const res = await post({ name: 'Awa Kouassi', phone: '+225 07 00 00 00 00', type: 'villa', lang: 'fr', t: String(Date.now() - 10000) }, '10.0.0.3')
   assert.equal(res.status, 200)
   assert.ok(sent.subject.startsWith('Demande de projet — Awa Kouassi'))
+})
+
+test('envoi d’un autre site, sans origine ou sans heure d’ouverture : aucun e-mail', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: 200 }))
+  assert.equal((await post(form, '10.0.1.1', { Origin: 'https://exemple.test' })).status, 403)
+  assert.equal((await post(form, '10.0.1.2', { 'Sec-Fetch-Site': 'cross-site' })).status, 403)
+  assert.equal((await post(form, '10.0.1.3', {})).status, 403)
+  assert.equal((await post({ ...form, t: '' }, '10.0.1.4')).status, 200)
+  assert.equal(fetchMock.mock.callCount(), 0)
+  assert.equal((await post(form, '10.0.1.5')).status, 200)
+  assert.equal(fetchMock.mock.callCount(), 1)
+})
+
+test('formulaire de contact : profil et type laissés vides acceptés', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: 200 }))
+  const res = await post({ name: 'Awa Kouassi', phone: '+225 07 00 00 00 00', type: '', profile: '', t: form.t }, '10.0.1.6')
+  assert.equal(res.status, 200)
 })

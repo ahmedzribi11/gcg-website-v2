@@ -10,6 +10,8 @@ export interface Service {
   id: ServiceId
   slug: L<string>
   title: L<string>
+  /** Titre de l’onglet et des résultats Google, avec les mots que tapent les clients. */
+  pageTitle: L<string>
   short: L<string>
   intro: L<string>
   /** Description pour les moteurs de recherche (≤ 160 caractères), extraite de `intro`. */
@@ -34,6 +36,7 @@ export const services: Service[] = [
     cover: ['hotel-du-golf', 0],
     slug: { fr: 'etudes-et-faisabilite', en: 'studies-and-feasibility' },
     title: { fr: 'Études & faisabilité', en: 'Feasibility & design studies' },
+    pageTitle: { fr: 'Étude de faisabilité construction en Côte d’Ivoire', en: 'Construction feasibility studies in Côte d’Ivoire' },
     short: {
       fr: 'Terrain, urbanisme, coûts et délais : nous vérifions la viabilité de votre projet avant tout engagement.',
       en: 'Site, planning rules, costs and timelines: we check that your project is viable before any commitment.',
@@ -56,6 +59,7 @@ export const services: Service[] = [
     cover: ['residence-assinie-mafia', 0],
     slug: { fr: 'architecture-et-conception', en: 'architecture-and-design' },
     title: { fr: 'Architecture & conception', en: 'Architecture & design' },
+    pageTitle: { fr: 'Architecture et conception de bâtiments à Abidjan', en: 'Architecture and building design in Abidjan' },
     short: {
       fr: 'Villas, résidences, immeubles, hôtels, équipements : des projets conçus par nos architectes.',
       en: 'Villas, residences, buildings, hotels and facilities, designed by our architects.',
@@ -79,6 +83,7 @@ export const services: Service[] = [
     photo: { src: ingenierie },
     slug: { fr: 'ingenierie', en: 'engineering' },
     title: { fr: 'Ingénierie', en: 'Engineering' },
+    pageTitle: { fr: 'Ingénierie du bâtiment en Côte d’Ivoire', en: 'Building engineering in Côte d’Ivoire' },
     short: {
       fr: 'Structure, fluides, électricité, BIM et contrôle qualité : le projet dimensionné et sécurisé.',
       en: 'Structure, plumbing, electrical, BIM and quality control: every project sized and secured.',
@@ -114,6 +119,7 @@ export const services: Service[] = [
     photo: { src: construction, focus: '80% 50%' },
     slug: { fr: 'construction', en: 'construction' },
     title: { fr: 'Construction', en: 'Construction' },
+    pageTitle: { fr: 'Construction de villas et d’immeubles à Abidjan', en: 'Villa and building construction in Abidjan' },
     short: {
       fr: 'Gros œuvre, second œuvre et finitions, avec nos équipes et nos propres engins.',
       en: 'Structural works, finishing and trims, with our own teams and machinery.',
@@ -136,6 +142,7 @@ export const services: Service[] = [
     cover: ['spa-assinie', 1],
     slug: { fr: 'amenagement', en: 'fit-out-and-landscaping' },
     title: { fr: 'Aménagement', en: 'Fit-out & landscaping' },
+    pageTitle: { fr: 'Aménagement intérieur et extérieur à Abidjan', en: 'Interior fit-out and landscaping in Abidjan' },
     short: {
       fr: 'Intérieurs, extérieurs, ameublement et piscines : l’ouvrage prêt à vivre.',
       en: 'Interiors, exteriors, furnishing and pools: ready to live in.',
@@ -158,6 +165,7 @@ export const services: Service[] = [
     cover: ['hotel-akwabeach', 1],
     slug: { fr: 'renovation-et-mise-a-niveau', en: 'renovation-and-upgrades' },
     title: { fr: 'Rénovation & mise à niveau', en: 'Renovation & upgrades' },
+    pageTitle: { fr: 'Rénovation de bâtiments en Côte d’Ivoire', en: 'Building renovation in Côte d’Ivoire' },
     short: {
       fr: 'Moderniser, réhabiliter et mettre en conformité des bâtiments existants.',
       en: 'Modernise, rehabilitate and bring existing buildings up to standard.',
@@ -192,6 +200,7 @@ export const services: Service[] = [
     cover: ['vrd-cite-baobab', 0],
     slug: { fr: 'infrastructures-et-vrd', en: 'infrastructure-and-utilities' },
     title: { fr: 'Infrastructures & VRD', en: 'Infrastructure & utilities' },
+    pageTitle: { fr: 'Travaux de VRD et voirie en Côte d’Ivoire', en: 'Roads and utilities works in Côte d’Ivoire' },
     short: {
       fr: 'Voirie, assainissement et réseaux pour les quartiers et les sites.',
       en: 'Roads, drainage and networks for estates and sites.',
@@ -214,6 +223,7 @@ export const services: Service[] = [
     cover: ['hotel-calao-korhogo', 0],
     slug: { fr: 'cle-en-main', en: 'turnkey' },
     title: { fr: 'Clé en main', en: 'Turnkey' },
+    pageTitle: { fr: 'Construction clé en main en Côte d’Ivoire', en: 'Turnkey construction in Côte d’Ivoire' },
     short: {
       fr: 'Un seul interlocuteur, de l’étude à la remise des clés.',
       en: 'One partner, from the first study to the keys.',

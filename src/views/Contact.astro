@@ -5,6 +5,7 @@ import { qrPath, route, useT, type Lang, type UIKey } from '../i18n'
 import { getProjects } from '../lib/projects'
 import { contact, hasContact, socials, whatsappLink } from '../lib/settings'
 import { contactFormEnabled } from '../lib/env'
+import { splitTitle } from '../lib/split'
 
 interface Props {
   lang: Lang
@@ -34,18 +35,16 @@ const phoneLabel = (e164: string) => [t('contact.phone'), phones.length > 1 && c
 const field = 'mt-2 w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-lg font-light text-bone placeholder:text-bone/30 focus:border-gold focus:outline-none focus:ring-0'
 ---
 
-<Base lang={lang} alt={route('contact', fr ? 'en' : 'fr')} title={fr ? 'Contact' : 'Contact us'} description={t('contact.lead')}>
+<Base lang={lang} alt={route('contact', fr ? 'en' : 'fr')} title={fr ? 'Contact' : 'Contact us'} docTitle={fr ? 'Contact · GCG, entreprise de construction à Abidjan' : 'Contact · GCG, construction company in Abidjan'} organization description={t('contact.lead')}>
   <section class="relative overflow-hidden pb-24 pt-32 md:pb-36 md:pt-48">
     <div class="absolute inset-0" aria-hidden="true">
       <div class="css-fog opacity-60"><span></span><span></span><span></span></div>
     </div>
-    <div class="wrap relative grid gap-16 md:grid-cols-12">
+    <div class="wrap relative grid grid-cols-[minmax(0,1fr)] gap-16 md:grid-cols-12">
       <div class="md:col-span-5">
-        <p class="label text-gold" data-reveal>{t('contact.label')}</p>
-        <h1 class="display mt-8 text-[clamp(2.8rem,7vw,7rem)]" data-split>
-          {fr ? 'Parlons de' : 'Let’s talk about'} <em class="serif text-gold">{fr ? 'votre projet.' : 'your project.'}</em>
-        </h1>
-        <p class="mt-8 max-w-md text-lg leading-relaxed text-bone/70" data-reveal>{t('contact.lead')}</p>
+        <p class="label text-gold" data-intro>{t('contact.label')}</p>
+        <h1 class="display mt-8 text-[clamp(2.8rem,7vw,7rem)]" data-intro-split set:html={splitTitle(fr ? 'Parlons de votre projet.' : 'Let’s talk about your project.', fr ? 'votre projet.' : 'your project.', 'serif text-gold')} />
+        <p class="mt-8 max-w-md text-lg leading-relaxed text-bone/70" data-intro="rise" style="--d:.2s">{t('contact.lead')}</p>
         <a href={route('estimate', lang)} class="group mt-6 inline-flex items-center gap-3 text-[15px] text-gold" data-reveal>
           <span class="link-line">{fr ? 'Obtenir une première estimation du coût' : 'Get a first cost estimate'}</span>
           <Icon name="arrow" size={16} />
@@ -132,12 +131,14 @@ const field = 'mt-2 w-full rounded-none border-0 border-b border-line bg-transpa
           <label class="block">
             <span class="meta text-mist">{t('contact.form.profile')}</span>
             <select name="profile" class={`${field} cursor-pointer`}>
+              <option value="" class="bg-ink">{fr ? 'Choisir…' : 'Choose…'}</option>
               {profiles.map((p) => <option value={p} class="bg-ink">{t(`profile.${p}` as UIKey)}</option>)}
             </select>
           </label>
           <label class="block">
             <span class="meta text-mist">{t('contact.form.type')}</span>
             <select name="type" class={`${field} cursor-pointer`}>
+              <option value="" class="bg-ink">{fr ? 'Choisir…' : 'Choose…'}</option>
               {types.map((p) => <option value={p} class="bg-ink">{t(`ptype.${p}` as UIKey)}</option>)}
             </select>
           </label>
@@ -224,6 +225,7 @@ const field = 'mt-2 w-full rounded-none border-0 border-b border-line bg-transpa
 <script>
   import '../scripts/qr'
   import { track } from '../scripts/analytics'
+  import { hashParams } from '../scripts/params'
 
   const form = document.getElementById('brief') as HTMLFormElement
   const data = JSON.parse(document.getElementById('brief-data')!.textContent!) as {
@@ -231,7 +233,7 @@ const field = 'mt-2 w-full rounded-none border-0 border-b border-line bg-transpa
     labels: Record<string, string>
   }
   const L = data.labels
-  const params = new URLSearchParams(location.search)
+  const params = hashParams()
 
   // Préremplissage depuis un projet ou un public cible
   const profileMap: Record<string, string> = { investisseurs: 'investisseur', hotellerie: 'hotelier', diaspora: 'diaspora', entreprises: 'entreprise' }
@@ -303,8 +305,8 @@ const field = 'mt-2 w-full rounded-none border-0 border-b border-line bg-transpa
       `${L.name} : ${f.get('name')}`,
       `${L.phone} : ${f.get('phone')}`,
       f.get('email') ? `${L.email} : ${f.get('email')}` : '',
-      `${L.profile} : ${sel('profile')}`,
-      `${L.type} : ${sel('type')}`,
+      f.get('profile') ? `${L.profile} : ${sel('profile')}` : '',
+      f.get('type') ? `${L.type} : ${sel('type')}` : '',
       f.get('location') ? `${L.location} : ${f.get('location')}` : '',
       refSlug ? `${L.ref} : ${data.projects[refSlug]} (${location.origin}${location.pathname.replace(/\/contact$/, '')}${document.body.dataset.lang === 'en' ? '/projects/' : '/realisations/'}${refSlug})` : '',
       f.get('message') ? `\n${L.message} :\n${f.get('message')}` : '',

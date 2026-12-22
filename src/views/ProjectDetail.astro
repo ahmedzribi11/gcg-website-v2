@@ -9,6 +9,7 @@ import { colon, qrPath, projectPath, route, SECTOR_LABELS, servicePath, STATUS_L
 import { pad, type Project } from '../lib/projects'
 import { whatsappLink } from '../lib/settings'
 import { breadcrumbLd } from '../lib/seo'
+import { splitTitle } from '../lib/split'
 
 interface Props {
   lang: Lang
@@ -67,15 +68,15 @@ const crumbs = breadcrumbLd(
       <ProjectImage image={p.images[0]} sizes="100vw" priority class="absolute inset-0 block h-full w-full" vt={`p-${p.slug}`} />
       <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/50"></div>
       <div class="wrap relative pb-12 md:pb-16">
-        <nav class="meta flex flex-wrap items-center gap-2 text-bone/70" aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'} data-reveal>
+        <nav class="meta flex flex-wrap items-center gap-2 text-bone/70" aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'} data-intro>
           <a href={route('home', lang)} class="hover:text-gold">{t('nav.home')}</a>
           <span aria-hidden="true">/</span>
           <a href={route('projects', lang)} class="hover:text-gold">{t('projects.label')}</a>
           <span aria-hidden="true">/</span>
           <span class="text-gold" aria-current="page">{p.name}</span>
         </nav>
-        <h1 class="display mt-6 max-w-[16ch] text-balance text-[clamp(2.8rem,8vw,8.8rem)]" data-split>{p.name}</h1>
-        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal style="--d:.3s">
+        <h1 class="display mt-6 max-w-[16ch] text-balance text-[clamp(2.8rem,8vw,8.8rem)]" data-intro-split set:html={splitTitle(p.name)} />
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-intro style="--d:.3s">
           {p.status && <span class="pill" data-status={p.status}>{STATUS_LABELS[p.status][lang]}</span>}
           <span class="flex items-center gap-2 text-[15px] text-bone/80"><Icon name="pin" size={16} class="text-gold" />{p.location}</span>
           <span class="flex items-center gap-2 text-[15px] text-bone/80"><Icon name="clock" size={16} class="text-gold" />{p.period}</span>
@@ -84,8 +85,8 @@ const crumbs = breadcrumbLd(
       </div>
     </header>
 
-    <div class="wrap grid gap-16 py-20 md:grid-cols-12 md:py-28">
-      <div class="md:col-span-7">
+    <div class="wrap grid grid-cols-[minmax(0,1fr)] gap-16 py-20 md:py-28 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-7">
         <p class="label text-gold" data-reveal>{t('project.composition')}</p>
         <p class="mt-6 text-[clamp(1.6rem,2.8vw,2.6rem)] font-light leading-[1.2] tracking-[-0.02em]" data-reveal>{p.composition}</p>
         {p.typology && <p class="mt-6 text-lg text-bone/70" data-reveal><span class="meta mr-3 text-mist">{t('project.typology')}</span>{p.typology}</p>}
@@ -142,21 +143,21 @@ const crumbs = breadcrumbLd(
         }
       </div>
 
-      <aside class="md:col-span-4 md:col-start-9">
+      <aside class="min-w-0 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-start md:max-lg:gap-6 lg:col-span-4 lg:col-start-9">
         <div class="cartouche border border-bone/30 bg-ink-2" data-reveal>
           <div class="flex items-center justify-between bg-brand px-5 py-3">
             <span class="meta text-gold">{t('project.sheet')}</span>
             <span class="meta text-gold">N° {pad(p.number)}</span>
           </div>
           <p class="border-b border-line px-5 py-4 text-lg font-light">{p.name}</p>
-          <dl class="grid grid-cols-[auto_1fr]">
+          <dl class="grid grid-cols-[auto_minmax(0,1fr)]">
             {
               sheet
                 .filter(([, v]) => v)
                 .map(([k, v, q]) => (
                   <>
                     <dt class="meta border-b border-r border-line px-5 py-3.5 text-mist">{k}</dt>
-                    <dd class="border-b border-line px-5 py-3.5 text-[15px]">{q ? <a href={`${route('projects', lang)}?${q}`} class="link-line hover:text-gold">{v}</a> : v}</dd>
+                    <dd class="min-w-0 break-words border-b border-line px-5 py-3.5 text-[15px]">{q ? <a href={`${route('projects', lang)}#${q}`} class="link-line hover:text-gold">{v}</a> : v}</dd>
                   </>
                 ))
             }
@@ -167,10 +168,10 @@ const crumbs = breadcrumbLd(
           </div>
         </div>
 
-        <div class="mt-6 border border-line p-5" data-reveal style="--d:.1s">
+        <div class="mt-6 border border-line p-5 md:max-lg:mt-0" data-reveal style="--d:.1s">
           <p class="meta text-gold">{t('project.share')}</p>
-          <div class="mt-4 flex gap-4">
-            <span id="project-qr" class="block w-24 shrink-0 rounded bg-white p-1" data-qr={qrPath(lang, 'panneau', p.slug)}></span>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <span id="project-qr" class="block w-24 shrink-0 self-start rounded bg-white p-1" data-qr={qrPath(lang, 'panneau', p.slug)}></span>
             <div class="flex flex-col gap-2">
               <button type="button" class="chip !h-9 !text-[12px]" data-share={path} data-title={shareText} data-copied={t('project.copied')}>
                 <Icon name="share" size={14} /> <span data-copy-label>{t('cta.share')}</span>
@@ -178,7 +179,7 @@ const crumbs = breadcrumbLd(
               <button type="button" class="chip !h-9 !text-[12px]" data-copy={path} data-copied={t('project.copied')}>
                 <Icon name="link" size={14} /> <span data-copy-label>{t('project.copy')}</span>
               </button>
-              <a href={`${route('poster', lang)}?p=${p.slug}`} class="chip !h-9 !text-[12px]"><Icon name="print" size={14} /> {t('project.poster')}</a>
+              <a href={`${route('poster', lang)}#p=${p.slug}`} class="chip !h-9 !text-[12px]"><Icon name="print" size={14} /> {t('project.poster')}</a>
             </div>
           </div>
           <p class="mt-4 text-[13px] leading-relaxed text-bone/55">{t('project.qrHelp')}</p>
@@ -232,7 +233,7 @@ const crumbs = breadcrumbLd(
         </div>
         <div class="flex flex-wrap gap-3" data-reveal>
           {wa && <a href={wa} target="_blank" rel="noopener" class="btn btn-dark"><Icon name="whatsapp" size={16} /> WhatsApp</a>}
-          <a href={`${route('contact', lang)}?projet=${p.slug}`} class:list={['btn', wa ? 'btn-line-dark' : 'btn-dark']}>{t('cta.project')} <Icon name="arrow" /></a>
+          <a href={`${route('contact', lang)}#projet=${p.slug}`} class:list={['btn', wa ? 'btn-line-dark' : 'btn-dark']}>{t('cta.project')} <Icon name="arrow" /></a>
         </div>
       </div>
     </section>

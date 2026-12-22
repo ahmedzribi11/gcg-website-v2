@@ -35,7 +35,7 @@ const reasons = fr
     ]
 ---
 
-<Base lang={lang} alt={route('invest', fr ? 'en' : 'fr')} title={t('invest.label')} description={t('meta.invest')}>
+<Base lang={lang} alt={route('invest', fr ? 'en' : 'fr')} title={t('invest.label')} docTitle={fr ? 'Investir et construire en Côte d’Ivoire · GCG' : 'Invest and build in Côte d’Ivoire · GCG'} description={t('meta.invest')}>
   <PageHeader label={t('invest.label')} title={t('invest.title')} accent={fr ? 'construire avec GCG.' : 'build with GCG.'} lead={t('invest.lead')}>
     <nav class="flex flex-wrap gap-2 md:col-span-12" aria-label={t('audiences.label')} data-reveal style="--d:.3s">
       {audiences.map((a) => <a href={`#${a.id}`} class="chip">{a.title[lang]}</a>)}
@@ -69,7 +69,7 @@ const reasons = fr
                   <Icon name="whatsapp" size={16} /> WhatsApp
                 </a>
               )}
-              <a href={`${route('contact', lang)}?profil=${a.id}`} class:list={['btn', wa ? 'btn-line' : 'btn-gold']} data-magnetic>
+              <a href={`${route('contact', lang)}#profil=${a.id}`} class:list={['btn', wa ? 'btn-line' : 'btn-gold']} data-magnetic>
                 {t('cta.project')} <Icon name="arrow" />
               </a>
             </div>

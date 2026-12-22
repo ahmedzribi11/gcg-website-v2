@@ -286,3 +286,6 @@ themeBtn?.addEventListener('click', () => {
   applyThemeUi()
 })
 applyThemeUi()
+
+// Fin du script principal : le minuteur de Base.astro ne retire plus la classe js
+;(window as unknown as { __gcgReady?: boolean }).__gcgReady = true

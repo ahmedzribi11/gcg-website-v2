@@ -27,9 +27,9 @@ const ongoing = n((p) => p.status === 'execution')
 const studies = n((p) => p.status === 'etudes')
 ---
 
-<Base lang={lang} alt={route('projects', lang === 'fr' ? 'en' : 'fr')} title={t('projects.label')} description={t('projects.lead')}>
+<Base lang={lang} alt={route('projects', lang === 'fr' ? 'en' : 'fr')} title={t('projects.label')} docTitle={lang === 'fr' ? 'Projets de construction en Côte d’Ivoire · GCG' : 'Construction projects in Côte d’Ivoire · GCG'} description={t('projects.lead')}>
   <PageHeader label={t('projects.label')} title={t('projects.title')} accent={lang === 'fr' ? 'GCG.' : 'track record.'} lead={t('projects.lead')}>
-    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 md:col-span-12" data-reveal style="--d:.3s">
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 md:col-span-12" data-intro style="--d:.3s">
       <p class="meta text-bone/70"><span class="text-gold">{projects.length}</span> {t('projects.count.many')}</p>
       <p class="meta text-bone/70"><span class="text-gold">{String(ongoing).padStart(2, '0')}</span> {STATUS_LABELS.execution[lang]}</p>
       <p class="meta text-bone/70"><span class="text-gold">{String(studies).padStart(2, '0')}</span> {STATUS_LABELS.etudes[lang]}</p>
@@ -113,6 +113,8 @@ const studies = n((p) => p.status === 'etudes')
 
   <FinalCta lang={lang} />
 <script>
+  import { hashParams } from '../scripts/params'
+
   const KEYS = ['secteur', 'statut', 'ville', 'type'] as const
   type Key = (typeof KEYS)[number]
   const state: Record<Key, string> = { secteur: '', statut: '', ville: '', type: '' }
@@ -146,8 +148,11 @@ const studies = n((p) => p.status === 'etudes')
   const one = lang === 'en' ? 'project' : 'projet'
   const many = lang === 'en' ? 'projects' : 'projets'
 
-  const params = new URLSearchParams(location.search)
-  KEYS.forEach((k) => (state[k] = params.get(k) ?? ''))
+  const readState = () => {
+    const params = hashParams()
+    KEYS.forEach((k) => (state[k] = params.get(k) ?? ''))
+  }
+  readState()
 
   function apply(push = true) {
     let visible = 0
@@ -181,7 +186,7 @@ const studies = n((p) => p.status === 'etudes')
     if (push) {
       const q = new URLSearchParams()
       KEYS.forEach((k) => state[k] && q.set(k, state[k]))
-      history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname)
+      history.replaceState(null, '', q.toString() ? `${location.pathname}#${q}` : location.pathname)
     }
   }
 
@@ -199,13 +204,23 @@ const studies = n((p) => p.status === 'etudes')
       return
     }
     const v = (e.target as Element).closest<HTMLElement>('[data-view]')
-    if (v) {
-      const view = v.dataset.view!
-      document.querySelectorAll<HTMLElement>('[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === v)))
-      document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== view))
-      document.querySelector('[data-panel="map"] [data-reveal]')?.classList.add('is-in')
-      empty.hidden = view === 'map' || Number(count.textContent) > 0
-    }
+    if (v) setView(v.dataset.view!)
+  })
+
+  function setView(view: string) {
+    document.querySelectorAll<HTMLElement>('[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.view === view)))
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== view))
+    document.querySelector('[data-panel="map"] [data-reveal]')?.classList.add('is-in')
+    empty.hidden = view === 'map' || Number(count.textContent) > 0
+  }
+
+  // Ville choisie sur la carte de cette page : la liste filtrée remplace la carte
+  addEventListener('hashchange', () => {
+    if (!location.hash.includes('=')) return
+    readState()
+    apply(false)
+    setView('grid')
+    document.getElementById('filters')?.scrollIntoView()
   })
 
   apply(false)

@@ -70,6 +70,7 @@ const general = cover ? await getImage({ src: cover.images[0].src, width: 1400, 
 
   <script id="poster-data" type="application/json" set:html={JSON.stringify({ projects: data, home: qrPath(lang, 'panneau'), general: general.src })} />
 <script>
+  import { hashParams } from '../scripts/params'
   import { renderQrs } from '../scripts/qr'
 
   const d = JSON.parse(document.getElementById('poster-data')!.textContent!) as {
@@ -97,13 +98,10 @@ const general = cover ? await getImage({ src: cover.images[0].src, width: 1400, 
     place.textContent = p ? p.place : defaults.place
     what.textContent = p ? (en ? 'this project' : 'ce projet') : defaults.what
     renderQrs(document)
-    const q = new URLSearchParams(location.search)
-    if (slug) q.set('p', slug)
-    else q.delete('p')
-    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname)
+    history.replaceState(null, '', slug ? `#p=${slug}` : location.pathname)
   }
 
-  const initial = new URLSearchParams(location.search).get('p') ?? ''
+  const initial = hashParams().get('p') ?? ''
   if (d.projects[initial]) select.value = initial
   show(select.value)
   select.addEventListener('change', () => show(select.value))

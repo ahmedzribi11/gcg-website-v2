@@ -1,4 +1,6 @@
 ---
+import { splitTitle } from '../lib/split'
+
 interface Props {
   label: string
   title: string
@@ -7,7 +9,7 @@ interface Props {
   tone?: 'dark' | 'paper' | 'brand'
 }
 const { label, title, accent, lead, tone = 'dark' } = Astro.props
-const html = accent ? title.replace(accent, `<em class="serif">${accent}</em>`) : title
+const html = splitTitle(title, accent)
 const theme = tone === 'paper' ? 'theme-paper' : tone === 'brand' ? 'theme-brand' : 'bg-ink'
 ---
 
@@ -15,12 +17,12 @@ const theme = tone === 'paper' ? 'theme-paper' : tone === 'brand' ? 'theme-brand
   <div class="blueprint pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="wrap relative grid gap-10 md:grid-cols-12 md:items-end">
     <div class="md:col-span-8">
-      <p class:list={['label', tone === 'paper' ? 'text-brand/75' : 'text-gold']} data-reveal>{label}</p>
-      <h1 class="display mt-8 text-[clamp(2.8rem,8vw,8.4rem)]" data-split set:html={html} />
+      <p class:list={['label', tone === 'paper' ? 'text-brand/75' : 'text-gold']} data-intro>{label}</p>
+      <h1 class="display mt-8 text-[clamp(2.8rem,8vw,8.4rem)]" data-intro-split set:html={html} />
     </div>
     {
       lead && (
-        <p class:list={['max-w-md text-[15px] leading-relaxed md:col-span-4 md:pb-4 md:text-base', tone === 'paper' ? 'text-brand/70' : 'text-bone/65']} data-reveal style="--d:.2s">
+        <p class:list={['max-w-md text-[15px] leading-relaxed md:col-span-4 md:pb-4 md:text-base', tone === 'paper' ? 'text-brand/70' : 'text-bone/65']} data-intro="rise" style="--d:.2s">
           {lead}
         </p>
       )
